@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatística Completa - Guia Didático</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            color: #4a5568;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .input-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-section h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        input[type="text"], textarea, select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: #fff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .clear-btn {
+            background: linear-gradient(45deg, #f56565, #c53030);
+        }
+
+        .example-btn {
+            background: linear-gradient(45deg, #38b2ac, #319795);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #718096;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .results {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .result-section h3 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .result-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .result-value {
+            font-size: 1.2rem;
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .calculation-steps {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #4a5568;
+            white-space: pre-wrap;
+            border-left: 3px solid #a0aec0;
+            margin-top: 10px;
+        }
+
+        .interpretation {
+            background: #e6fffa;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #38b2ac;
+            margin-top: 10px;
+            font-style: italic;
+            color: #234e52;
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #feb2b2;
+            font-weight: 500;
+        }
+
+        .success {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #9ae6b4;
+            font-weight: 500;
+        }
+
+        .frequency-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .frequency-table th,
+        .frequency-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .frequency-table th {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+
+        .param-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                margin-bottom: 5px;
+                min-width: auto;
+            }
+
+            .param-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Estatística Completa - Guia Didático</h1>
+            <p>Aprenda estatística com explicações passo a passo</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('descriptive')">
+                📈 Descritiva
+            </button>
+            <button class="tab" onclick="showTab('frequency')">
+                📋 Frequência
+            </button>
+            <button class="tab" onclick="showTab('inferential')">
+                🔍 Inferencial
+            </button>
+            <button class="tab" onclick="showTab('probability')">
+                🎲 Probabilidade
+            </button>
+        </div>
+
+        <!-- Estatística Descritiva -->
+        <div id="descriptive" class="tab-content active">
+            <div class="input-section">
+                <h2>📈 Análise Estatística Descritiva</h2>
+                <div class="input-group">
+                    <label for="data-input">Insira seus dados (números separados por vírgula ou espaço)</label>
+                    <textarea id="data-input" placeholder="Ex: 10, 15, 12, 18, 14, 16, 13, 17, 11, 19"></textarea>
+                </div>
+                <div class="button-group">
+                    <button onclick="calculateDescriptiveStats()">🧮 Calcular Estatísticas</button>
+                    <button class="example-btn" onclick="loadExample('descriptive')">📝 Exemplo</button>
+                    <button class="clear-btn" onclick="clearAll()">🗑️ Limpar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabelas de Frequência -->
+        <div id="frequency" class="tab-content">
+            <div class="input-section">
+                <h2>📋 Tabelas de Frequência</h2>
+                <div class="input-group">
+                    <label for="freq-data">Dados para Análise</label>
+                    <textarea id="freq-data" placeholder="Ex: A, B, A, C, B, A, D, C, B"></textarea>
+                </div>
+                <div class="param-grid">
+                    <div class="input-group">
+                        <label for="table-type">Tipo de Tabela</label>
+                        <select id="table-type">
+                            <option value="simple">Frequência Simples</option>
+                            <option value="interval">Frequência por Intervalos</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="num-classes">Número de Classes</label>
+                        <input type="number" id="num-classes" value="5" min="3" max="20">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button onclick="calculateFrequencyTable()">📊 Gerar Tabela</button>
+                    <button class="example-btn" onclick="loadExample('frequency')">📝 Exemplo</button>
+                    <button class="clear-btn" onclick="clearAll()">🗑️ Limpar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estatística Inferencial -->
+        <div id="inferential" class="tab-content">
+            <div class="input-section">
+                <h2>🔍 Estatística Inferencial</h2>
+                <div class="input-group">
+                    <label for="sample-data">Dados da Amostra</label>
+                    <textarea id="sample-data" placeholder="Ex: 23, 25, 22, 28, 24, 26, 23, 27, 21, 29"></textarea>
+                </div>
+                <div class="param-grid">
+                    <div class="input-group">
+                        <label for="confidence-level">Nível de Confiança</label>
+                        <select id="confidence-level">
+                            <option value="90">90%</option>
+                            <option value="95" selected>95%</option>
+                            <option value="99">99%</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="pop-mean">Média Populacional (teste de hipótese)</label>
+                        <input type="number" id="pop-mean" placeholder="Ex: 25" step="0.01">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button onclick="calculateInferential()">🔬 Análise Inferencial</button>
+                    <button class="example-btn" onclick="loadExample('inferential')">📝 Exemplo</button>
+                    <button class="clear-btn" onclick="clearAll()">🗑️ Limpar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Probabilidade -->
+        <div id="probability" class="tab-content">
+            <div class="input-section">
+                <h2>🎲 Cálculos de Probabilidade</h2>
+                <div class="input-group">
+                    <label for="prob-type">Tipo de Distribuição</label>
+                    <select id="prob-type" onchange="showProbParams()">
+                        <option value="normal">Distribuição Normal</option>
+                        <option value="binomial">Distribuição Binomial</option>
+                        <option value="basic">Probabilidade Básica</option>
+                    </select>
+                </div>
+
+                <!-- Normal -->
+                <div id="normal-params">
+                    <div class="param-grid">
+                        <div class="input-group">
+                            <label for="normal-mean">Média (μ)</label>
+                            <input type="number" id="normal-mean" value="0" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label for="normal-std">Desvio Padrão (σ)</label>
+                            <input type="number" id="normal-std" value="1" step="0.01" min="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label for="x-value">Valor X</label>
+                            <input type="number" id="x-value" value="0" step="0.01">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Binomial -->
+                <div id="binomial-params" style="display: none;">
+                    <div class="param-grid">
+                        <div class="input-group">
+                            <label for="n-trials">Tentativas (n)</label>
+                            <input type="number" id="n-trials" value="10" min="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="prob-success">Prob. Sucesso (p)</label>
+                            <input type="number" id="prob-success" value="0.5" step="0.01" min="0" max="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="k-successes">Sucessos (k)</label>
+                            <input type="number" id="k-successes" value="5" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Básica -->
+                <div id="basic-params" style="display: none;">
+                    <div class="param-grid">
+                        <div class="input-group">
+                            <label for="favorable">Casos Favoráveis</label>
+                            <input type="number" id="favorable" value="1" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="total-cases">Casos Totais</label>
+                            <input type="number" id="total-cases" value="6" min="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button onclick="calculateProbability()">🎯 Calcular</button>
+                    <button class="example-btn" onclick="loadExample('probability')">📝 Exemplo</button>
+                    <button class="clear-btn" onclick="clearAll()">🗑️ Limpar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="results" class="results"></div>
+    </div>
+
+    <script>
+        let currentChart = null;
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            clearAll();
+        }
+
+        function clearAll() {
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('results').classList.remove('show');
+            if (currentChart) {
+                currentChart.destroy();
+                currentChart = null;
+            }
+        }
+
+        function showResults(html) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = html;
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function parseData(input) {
+            return input.split(/[,\s]+/).map(x => parseFloat(x.trim())).filter(x => !isNaN(x));
+        }
+
+        function loadExample(type) {
+            switch(type) {
+                case 'descriptive':
+                    document.getElementById('data-input').value = "12, 15, 18, 14, 16, 13, 17, 19, 11, 20";
+                    break;
+                case 'frequency':
+                    document.getElementById('freq-data').value = "A, B, A, C, B, A, D, C, B, A";
+                    break;
+                case 'inferential':
+                    document.getElementById('sample-data').value = "85, 88, 92, 87, 90, 86, 89, 91";
+                    document.getElementById('pop-mean').value = "88";
+                    break;
+                case 'probability':
+                    const probType = document.getElementById('prob-type').value;
+                    if (probType === 'normal') {
+                        document.getElementById('normal-mean').value = "100";
+                        document.getElementById('normal-std').value = "15";
+                        document.getElementById('x-value').value = "115";
+                    } else if (probType === 'binomial') {
+                        document.getElementById('n-trials').value = "10";
+                        document.getElementById('prob-success').value = "0.5";
+                        document.getElementById('k-successes').value = "5";
+                    } else if (probType === 'basic') {
+                        document.getElementById('favorable').value = "1";
+                        document.getElementById('total-cases').value = "6";
+                    }
+                    break;
+            }
+            showResults('<div class="success">✅ Exemplo carregado!</div>');
+        }
+
+        // ESTATÍSTICA DESCRITIVA
+        function calculateDescriptiveStats() {
+            const input = document.getElementById('data-input').value;
+            if (!input.trim()) {
+                showResults('<div class="error">❌ Por favor, insira os dados.</div>');
+                return;
+            }
+
+            const data = parseData(input);
+            if (data.length < 2) {
+                showResults('<div class="error">❌ É necessário pelo menos 2 valores.</div>');
+                return;
+            }
+
+            const stats = calculateStats(data);
+            displayDescriptiveResults(stats, data);
+        }
+
+        function calculateStats(data) {
+            const n = data.length;
+            const sorted = [...data].sort((a, b) => a - b);
+            
+            const sum = data.reduce((a, b) => a + b, 0);
+            const mean = sum / n;
+            
+            const median = n % 2 === 0 
+                ? (sorted[n/2 - 1] + sorted[n/2]) / 2 
+                : sorted[Math.floor(n/2)];
+            
+            const freq = {};
+            data.forEach(x => freq[x] = (freq[x] || 0) + 1);
+            const maxFreq = Math.max(...Object.values(freq));
+            const modes = Object.keys(freq).filter(x => freq[x] === maxFreq).map(x => parseFloat(x));
+            
+            const variance = data.reduce((sum, x) => sum + Math.pow(x - mean, 2), 0) / (n - 1);
+            const stdDev = Math.sqrt(variance);
+            const range = sorted[n-1] - sorted[0];
+            
+            const q1 = calculatePercentile(sorted, 25);
+            const q3 = calculatePercentile(sorted, 75);
+            const iqr = q3 - q1;
+            const cv = (stdDev / mean) * 100;
+            
+            return {
+                n, mean, median, modes, variance, stdDev, range, q1, q3, iqr, 
+                min: sorted[0], max: sorted[n-1], sum, sorted, cv, freq, maxFreq
+            };
+        }
+
+        function calculatePercentile(sorted, p) {
+            const index = (p / 100) * (sorted.length - 1);
+            const lower = Math.floor(index);
+            const upper = Math.ceil(index);
+            const weight = index % 1;
+            
+            if (upper >= sorted.length) return sorted[sorted.length - 1];
+            return sorted[lower] * (1 - weight) + sorted[upper] * weight;
+        }
+
+        function displayDescriptiveResults(stats, data) {
+            const html = `
+                <div class="result-section">
+                    <h3>📊 Resumo dos Dados</h3>
+                    <div class="result-item">
+                        <div class="result-label">Dados Originais</div>
+                        <div class="result-value">[${data.join(', ')}]</div>
+                        <div class="result-label">Dados Ordenados</div>
+                        <div class="result-value">[${stats.sorted.join(', ')}]</div>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h3>🎯 Tendência Central</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Média Aritmética</div>
+                        <div class="result-value">${stats.mean.toFixed(4)}</div>
+                        <div class="calculation-steps">Cálculo: (${data.join(' + ')}) ÷ ${stats.n} = ${stats.mean.toFixed(4)}</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Mediana</div>
+                        <div class="result-value">${stats.median.toFixed(4)}</div>
+                        <div class="interpretation">50% dos valores estão abaixo de ${stats.median.toFixed(2)}</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Moda</div>
+                        <div class="result-value">${stats.modes.length === data.length ? 'Amodal' : stats.modes.join(', ')}</div>
+                        <div class="interpretation">${stats.modes.length === data.length ? 
+                            'Todos os valores têm a mesma frequência' :
+                            `Valor(es) mais frequente(s): ${stats.modes.join(', ')}`}</div>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h3>📏 Medidas de Dispersão</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Amplitude</div>
+                        <div class="result-value">${stats.range.toFixed(4)}</div>
+                        <div class="calculation-steps">${stats.max} - ${stats.min} = ${stats.range}</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Desvio Padrão</div>
+                        <div class="result-value">${stats.stdDev.toFixed(4)}</div>
+                        <div class="interpretation">Em média, os valores se afastam ${stats.stdDev.toFixed(2)} da média</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Coeficiente de Variação</div>
+                        <div class="result-value">${stats.cv.toFixed(2)}%</div>
+                        <div class="interpretation">${stats.cv < 15 ? 'Baixa variabilidade' : 
+                            stats.cv < 30 ? 'Variabilidade moderada' : 'Alta variabilidade'}</div>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h3>📐 Quartis</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Resumo dos 5 Números</div>
+                        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; text-align: center;">
+                            <div><strong>Min:</strong><br>${stats.min}</div>
+                            <div><strong>Q1:</strong><br>${stats.q1.toFixed(2)}</div>
+                            <div><strong>Med:</strong><br>${stats.median.toFixed(2)}</div>
+                            <div><strong>Q3:</strong><br>${stats.q3.toFixed(2)}</div>
+                            <div><strong>Max:</strong><br>${stats.max}</div>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Amplitude Interquartílica (IQR)</div>
+                        <div class="result-value">${stats.iqr.toFixed(4)}</div>
+                        <div class="calculation-steps">Q3 - Q1 = ${stats.q3.toFixed(4)} - ${stats.q1.toFixed(4)} = ${stats.iqr.toFixed(4)}</div>
+                    </div>
+                </div>
+            `;
+            showResults(html);
+        }
+
+        // TABELAS DE FREQUÊNCIA
+        function calculateFrequencyTable() {
+            const input = document.getElementById('freq-data').value;
+            const tableType = document.getElementById('table-type').value;
+
+            if (!input.trim()) {
+                showResults('<div class="error">❌ Por favor, insira os dados.</div>');
+                return;
+            }
+
+            if (tableType === 'simple') {
+                calculateSimpleFrequency(input);
+            } else {
+                calculateIntervalFrequency(input);
+            }
+        }
+
+        function calculateSimpleFrequency(input) {
+            const data = input.split(/[,\s]+/).map(x => x.trim()).filter(x => x !== '');
+            
+            const frequency = {};
+            data.forEach(item => {
+                frequency[item] = (frequency[item] || 0) + 1;
+            });
+
+            const total = data.length;
+            const freqData = Object.entries(frequency).map(([value, freq]) => ({
+                value,
+                frequency: freq,
+                relativeFreq: freq / total,
+                percentageFreq: (freq / total) * 100
+            }));
+
+            displaySimpleFrequencyTable(freqData, total);
+        }
+
+        function calculateIntervalFrequency(input) {
+            const data = parseData(input);
+            const numClasses = parseInt(document.getElementById('num-classes').value);
+            
+            const min = Math.min(...data);
+            const max = Math.max(...data);
+            const range = max - min;
+            const classWidth = range / numClasses;
+
+            const intervals = [];
+            for (let i = 0; i < numClasses; i++) {
+                const start = min + i * classWidth;
+                const end = start + classWidth;
+                intervals.push({
+                    start,
+                    end,
+                    midpoint: (start + end) / 2,
+                    frequency: 0
+                });
+            }
+
+            data.forEach(value => {
+                for (let i = 0; i < intervals.length; i++) {
+                    if ((value >= intervals[i].start && value < intervals[i].end) || 
+                        (i === intervals.length - 1 && value <= intervals[i].end)) {
+                        intervals[i].frequency++;
+                        break;
+                    }
+                }
+            });
+
+            displayIntervalFrequencyTable(intervals, data.length, classWidth);
+        }
+
+        function displaySimpleFrequencyTable(freqData, total) {
+            const tableRows = freqData.map(item => `
+                <tr>
+                    <td>${item.value}</td>
+                    <td>${item.frequency}</td>
+                    <td>${item.relativeFreq.toFixed(4)}</td>
+                    <td>${item.percentageFreq.toFixed(2)}%</td>
+                </tr>
+            `).join('');
+
+            const html = `
+                <div class="result-section">
+                    <h3>📋 Tabela de Frequência Simples</h3>
+                    
+                    <table class="frequency-table">
+                        <thead>
+                            <tr>
+                                <th>Valores</th>
+                                <th>Frequência</th>
+                                <th>Freq. Relativa</th>
+                                <th>Percentual</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${tableRows}
+                        </tbody>
+                        <tfoot>
+                            <tr style="background: #f7fafc; font-weight: bold;">
+                                <td>TOTAL</td>
+                                <td>${total}</td>
+                                <td>1,0000</td>
+                                <td>100,00%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            `;
+            showResults(html);
+        }
+
+        function displayIntervalFrequencyTable(intervals, total, classWidth) {
+            const tableRows = intervals.map((interval, index) => `
+                <tr>
+                    <td>[${interval.start.toFixed(2)} ; ${interval.end.toFixed(2)}${index === intervals.length - 1 ? ']' : ')'})</td>
+                    <td>${interval.midpoint.toFixed(2)}</td>
+                    <td>${interval.frequency}</td>
+                    <td>${(interval.frequency / total).toFixed(4)}</td>
+                    <td>${((interval.frequency / total) * 100).toFixed(2)}%</td>
+                </tr>
+            `).join('');
+
+            const html = `
+                <div class="result-section">
+                    <h3>📊 Tabela de Frequência por Intervalos</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Informações das Classes</div>
+                        <div class="calculation-steps">Número de classes: ${intervals.length}
+Amplitude da classe: ${classWidth.toFixed(4)}</div>
+                    </div>
+
+                    <table class="frequency-table">
+                        <thead>
+                            <tr>
+                                <th>Intervalos</th>
+                                <th>Ponto Médio</th>
+                                <th>Frequência</th>
+                                <th>Freq. Relativa</th>
+                                <th>Percentual</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${tableRows}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            showResults(html);
+        }
+
+        // ESTATÍSTICA INFERENCIAL
+        function calculateInferential() {
+            const sampleInput = document.getElementById('sample-data').value;
+            const confidenceLevel = parseInt(document.getElementById('confidence-level').value);
+            const popMean = parseFloat(document.getElementById('pop-mean').value);
+
+            if (!sampleInput.trim()) {
+                showResults('<div class="error">❌ Por favor, insira os dados da amostra.</div>');
+                return;
+            }
+
+            const sample = parseData(sampleInput);
+            if (sample.length < 2) {
+                showResults('<div class="error">❌ É necessário pelo menos 2 valores.</div>');
+                return;
+            }
+
+            const results = calculateInferentialStats(sample, confidenceLevel, popMean);
+            displayInferentialResults(results);
+        }
+
+        function calculateInferentialStats(sample, confidenceLevel, popMean) {
+            const n = sample.length;
+            const mean = sample.reduce((a, b) => a + b, 0) / n;
+            const variance = sample.reduce((sum, x) => sum + Math.pow(x - mean, 2), 0) / (n - 1);
+            const stdDev = Math.sqrt(variance);
+            const stdError = stdDev / Math.sqrt(n);
+
+            const alpha = (100 - confidenceLevel) / 100;
+            const tCritical = getTCritical(n - 1, confidenceLevel);
+
+            const marginError = tCritical * stdError;
+            const ciLower = mean - marginError;
+            const ciUpper = mean + marginError;
+
+            let hypothesis = null;
+            if (!isNaN(popMean)) {
+                const tStat = (mean - popMean) / stdError;
+                hypothesis = { tStat, popMean, significant: Math.abs(tStat) > tCritical };
+            }
+
+            return {
+                n, mean, stdDev, stdError, variance, confidenceLevel, 
+                tCritical, marginError, ciLower, ciUpper, hypothesis, alpha
+            };
+        }
+
+        function getTCritical(df, confidence) {
+            const tTable = {
+                90: {1: 6.314, 2: 2.920, 5: 2.015, 10: 1.812, 20: 1.725, 30: 1.697, 1000: 1.645},
+                95: {1: 12.706, 2: 4.303, 5: 2.571, 10: 2.228, 20: 2.086, 30: 2.042, 1000: 1.960},
+                99: {1: 63.657, 2: 9.925, 5: 4.032, 10: 3.169, 20: 2.845, 30: 2.750, 1000: 2.576}
+            };
+            
+            const table = tTable[confidence];
+            const keys = Object.keys(table).map(Number).sort((a, b) => a - b);
+            
+            for (let key of keys) {
+                if (df <= key) return table[key];
+            }
+            return table[1000];
+        }
+
+        function displayInferentialResults(stats) {
+            let html = `
+                <div class="result-section">
+                    <h3>🔬 Análise da Amostra</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Estatísticas Básicas</div>
+                        <div class="calculation-steps">Tamanho (n): ${stats.n}
+Média (x̄): ${stats.mean.toFixed(4)}
+Desvio padrão (s): ${stats.stdDev.toFixed(4)}
+Erro padrão (SE): ${stats.stdError.toFixed(4)}</div>
+                        <div class="interpretation">O erro padrão mede a precisão da média amostral.</div>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h3>📊 Intervalo de Confiança</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Intervalo ${stats.confidenceLevel}%</div>
+                        <div class="result-value">[${stats.ciLower.toFixed(4)} ; ${stats.ciUpper.toFixed(4)}]</div>
+                        <div class="calculation-steps">Margem de Erro = t × SE = ${stats.tCritical.toFixed(3)} × ${stats.stdError.toFixed(4)} = ${stats.marginError.toFixed(4)}
+
+IC = x̄ ± ME = ${stats.mean.toFixed(4)} ± ${stats.marginError.toFixed(4)}</div>
+                        <div class="interpretation">Temos ${stats.confidenceLevel}% de confiança de que a verdadeira média populacional está entre ${stats.ciLower.toFixed(2)} e ${stats.ciUpper.toFixed(2)}.</div>
+                    </div>
+                </div>`;
+
+            if (stats.hypothesis) {
+                html += `
+                <div class="result-section">
+                    <h3>🧪 Teste de Hipótese</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Hipóteses</div>
+                        <div class="calculation-steps">H₀: μ = ${stats.hypothesis.popMean}
+H₁: μ ≠ ${stats.hypothesis.popMean}</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Estatística t</div>
+                        <div class="result-value">t = ${stats.hypothesis.tStat.toFixed(4)}</div>
+                        <div class="calculation-steps">t = (x̄ - μ₀) / SE = (${stats.mean.toFixed(4)} - ${stats.hypothesis.popMean}) / ${stats.stdError.toFixed(4)}</div>
+                        <div class="interpretation">
+                            ${stats.hypothesis.significant ? 
+                            '🔴 Rejeitamos H₀ - há evidência significativa de diferença' :
+                            '🟢 Não rejeitamos H₀ - não há evidência suficiente'}
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            showResults(html);
+        }
+
+        // PROBABILIDADE
+        function showProbParams() {
+            const probType = document.getElementById('prob-type').value;
+            
+            document.getElementById('normal-params').style.display = 'none';
+            document.getElementById('binomial-params').style.display = 'none';
+            document.getElementById('basic-params').style.display = 'none';
+            
+            document.getElementById(probType + '-params').style.display = 'block';
+        }
+
+        function calculateProbability() {
+            const probType = document.getElementById('prob-type').value;
+            
+            if (probType === 'normal') {
+                calculateNormalProbability();
+            } else if (probType === 'binomial') {
+                calculateBinomialProbability();
+            } else if (probType === 'basic') {
+                calculateBasicProbability();
+            }
+        }
+
+        function calculateNormalProbability() {
+            const mean = parseFloat(document.getElementById('normal-mean').value);
+            const stdDev = parseFloat(document.getElementById('normal-std').value);
+            const xValue = parseFloat(document.getElementById('x-value').value);
+
+            if (isNaN(mean) || isNaN(stdDev) || isNaN(xValue) || stdDev <= 0) {
+                showResults('<div class="error">❌ Valores inválidos. σ deve ser > 0.</div>');
+                return;
+            }
+
+            const zScore = (xValue - mean) / stdDev;
+            const probLessOrEqual = normalCDF(zScore);
+            const probGreater = 1 - probLessOrEqual;
+
+            const html = `
+                <div class="result-section">
+                    <h3>🎲 Distribuição Normal</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Parâmetros</div>
+                        <div class="calculation-steps">Média (μ): ${mean}
+Desvio Padrão (σ): ${stdDev}
+Valor X: ${xValue}
+X ~ N(${mean}, ${stdDev}²)</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Escore Z</div>
+                        <div class="result-value">Z = ${zScore.toFixed(4)}</div>
+                        <div class="calculation-steps">Z = (X - μ) / σ = (${xValue} - ${mean}) / ${stdDev} = ${zScore.toFixed(4)}</div>
+                        <div class="interpretation">O valor ${xValue} está ${Math.abs(zScore).toFixed(2)} desvios padrão ${zScore >= 0 ? 'acima' : 'abaixo'} da média.</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">P(X ≤ ${xValue})</div>
+                        <div class="result-value">${probLessOrEqual.toFixed(4)} (${(probLessOrEqual * 100).toFixed(2)}%)</div>
+                        <div class="interpretation">${(probLessOrEqual * 100).toFixed(2)}% dos valores são ≤ ${xValue}.</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">P(X > ${xValue})</div>
+                        <div class="result-value">${probGreater.toFixed(4)} (${(probGreater * 100).toFixed(2)}%)</div>
+                        <div class="interpretation">${(probGreater * 100).toFixed(2)}% dos valores são > ${xValue}.</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Classificação do Valor</div>
+                        <div class="interpretation">
+                            ${Math.abs(zScore) < 1 ? '🟢 Valor típico (dentro de 1σ)' :
+                              Math.abs(zScore) < 2 ? '🟡 Moderadamente incomum (1-2σ)' :
+                              Math.abs(zScore) < 3 ? '🟠 Valor incomum (2-3σ)' :
+                              '🔴 Valor muito raro (>3σ)'}
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Regra 68-95-99.7</div>
+                        <div class="calculation-steps">68% dos dados: [${(mean - stdDev).toFixed(1)}, ${(mean + stdDev).toFixed(1)}]
+95% dos dados: [${(mean - 2*stdDev).toFixed(1)}, ${(mean + 2*stdDev).toFixed(1)}]
+99.7% dos dados: [${(mean - 3*stdDev).toFixed(1)}, ${(mean + 3*stdDev).toFixed(1)}]</div>
+                    </div>
+                </div>
+            `;
+            showResults(html);
+        }
+
+        function calculateBinomialProbability() {
+            const n = parseInt(document.getElementById('n-trials').value);
+            const p = parseFloat(document.getElementById('prob-success').value);
+            const k = parseInt(document.getElementById('k-successes').value);
+
+            if (isNaN(n) || isNaN(p) || isNaN(k) || n <= 0 || p < 0 || p > 1 || k < 0 || k > n) {
+                showResults('<div class="error">❌ Valores inválidos. n > 0, 0 ≤ p ≤ 1, 0 ≤ k ≤ n.</div>');
+                return;
+            }
+
+            const binomCoeff = binomialCoefficient(n, k);
+            const exactProb = binomCoeff * Math.pow(p, k) * Math.pow(1-p, n-k);
+            const mean = n * p;
+            const stdDev = Math.sqrt(n * p * (1 - p));
+
+            const html = `
+                <div class="result-section">
+                    <h3>🎰 Distribuição Binomial</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Parâmetros</div>
+                        <div class="calculation-steps">Tentativas (n): ${n}
+Prob. sucesso (p): ${p}
+Sucessos desejados (k): ${k}
+X ~ B(${n}, ${p})</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">P(X = ${k})</div>
+                        <div class="result-value">${exactProb.toFixed(6)} (${(exactProb * 100).toFixed(4)}%)</div>
+                        <div class="calculation-steps">P(X = k) = C(n,k) × p^k × (1-p)^(n-k)
+C(${n},${k}) = ${binomCoeff}
+P(X = ${k}) = ${binomCoeff} × ${p}^${k} × ${(1-p).toFixed(3)}^${n-k}
+P(X = ${k}) = ${exactProb.toFixed(6)}</div>
+                        <div class="interpretation">Probabilidade de exatamente ${k} sucessos em ${n} tentativas.</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Estatísticas</div>
+                        <div class="calculation-steps">Média: μ = n × p = ${n} × ${p} = ${mean.toFixed(2)}
+Desvio Padrão: σ = √(n×p×(1-p)) = ${stdDev.toFixed(2)}</div>
+                        <div class="interpretation">Em média, esperamos ${mean.toFixed(1)} sucessos com variação de ±${stdDev.toFixed(1)}.</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Interpretação</div>
+                        <div class="interpretation">
+                            🎯 Cenário: ${n} tentativas independentes, cada uma com ${(p*100).toFixed(1)}% de sucesso.<br>
+                            💡 ${k} sucessos ${exactProb > 0.05 ? 'é comum' : exactProb > 0.01 ? 'é pouco comum' : 'é raro'}.<br>
+                            📊 Valores típicos: entre ${Math.max(0, Math.round(mean - stdDev))} e ${Math.min(n, Math.round(mean + stdDev))} sucessos.
+                        </div>
+                    </div>
+                </div>
+            `;
+            showResults(html);
+        }
+
+        function calculateBasicProbability() {
+            const favorable = parseInt(document.getElementById('favorable').value);
+            const total = parseInt(document.getElementById('total-cases').value);
+
+            if (isNaN(favorable) || isNaN(total) || total <= 0 || favorable < 0 || favorable > total) {
+                showResults('<div class="error">❌ Valores inválidos. 0 ≤ favoráveis ≤ totais.</div>');
+                return;
+            }
+
+            const probability = favorable / total;
+            const percentage = probability * 100;
+            const complement = 1 - probability;
+
+            const html = `
+                <div class="result-section">
+                    <h3>🎯 Probabilidade Básica</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Configuração</div>
+                        <div class="calculation-steps">Casos favoráveis: ${favorable}
+Casos totais: ${total}
+Casos desfavoráveis: ${total - favorable}</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Probabilidade</div>
+                        <div class="result-value">${probability.toFixed(4)} = ${percentage.toFixed(2)}%</div>
+                        <div class="calculation-steps">P(evento) = ${favorable} / ${total} = ${probability.toFixed(4)}</div>
+                        <div class="interpretation">A probabilidade do evento é ${percentage.toFixed(2)}%.</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Complementar</div>
+                        <div class="result-value">${complement.toFixed(4)} = ${(complement * 100).toFixed(2)}%</div>
+                        <div class="calculation-steps">P(não evento) = 1 - ${probability.toFixed(4)} = ${complement.toFixed(4)}</div>
+                        <div class="interpretation">A probabilidade de NÃO ocorrer é ${(complement * 100).toFixed(2)}%.</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Interpretação Prática</div>
+                        <div class="calculation-steps">Em 10 tentativas: ~${Math.round(probability * 10)} sucessos
+Em 100 tentativas: ~${Math.round(probability * 100)} sucessos
+Em 1000 tentativas: ~${Math.round(probability * 1000)} sucessos</div>
+                        <div class="interpretation">
+                            💡 Exemplos comuns:<br>
+                            ${total === 6 && favorable === 1 ? '• Como um dado: 1/6 ≈ 16,67% para cada face' : ''}
+                            ${total === 2 && favorable === 1 ? '• Como moeda: 1/2 = 50% para cara ou coroa' : ''}
+                            ${total === 52 && favorable === 4 ? '• Cartas: 4/52 ≈ 7,69% para um naipe' : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+            showResults(html);
+        }
+
+        // Funções auxiliares
+        function normalCDF(z) {
+            return 0.5 * (1 + erf(z / Math.sqrt(2)));
+        }
+
+        function erf(x) {
+            const a1 =  0.254829592;
+            const a2 = -0.284496736;
+            const a3 =  1.421413741;
+            const a4 = -1.453152027;
+            const a5 =  1.061405429;
+            const p  =  0.3275911;
+
+            const sign = x < 0 ? -1 : 1;
+            x = Math.abs(x);
+
+            const t = 1.0 / (1.0 + p * x);
+            const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+
+            return sign * y;
+        }
+
+        function binomialCoefficient(n, k) {
+            if (k > n) return 0;
+            if (k === 0 || k === n) return 1;
+            
+            let result = 1;
+            for (let i = 1; i <= k; i++) {
+                result = result * (n - i + 1) / i;
+            }
+            return Math.round(result);
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('prob-type')) {
+                showProbParams();
+            }
+        });
+    </script>
+</body>
+</html>
